@@ -1,3 +1,18 @@
-from django.test import TestCase
+from django.contrib import admin
+from django.test import SimpleTestCase
+from .models import Ocorrencia
 
-# Create your tests here.
+
+class OcorrenciaAdminTest(SimpleTestCase):
+    def test_ocorrencia_registrada_no_admin(self):
+        self.assertIn(Ocorrencia, admin.site._registry)
+
+    def test_instancia_ocorrencia_status_padrao(self):
+        ocorrencia = Ocorrencia(
+            morador_nome="Mariana Silva",
+            apartamento="204",
+            tipo=Ocorrencia.Tipo.BARULHO,
+            descricao="Som alto no corredor após as 22h.",
+        )
+        self.assertEqual(ocorrencia.status, Ocorrencia.Status.ABERTA)
+        self.assertEqual(ocorrencia.apartamento, "204")
