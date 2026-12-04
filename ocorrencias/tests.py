@@ -1,5 +1,6 @@
 from django.contrib import admin
-from django.test import SimpleTestCase
+from django.db import IntegrityError, transaction
+from django.test import SimpleTestCase, TestCase
 from .models import Ocorrencia
 
 
@@ -25,3 +26,29 @@ class OcorrenciaAdminTest(SimpleTestCase):
             descricao="Barulho na área comum.",
         )
         self.assertTrue(len(str(ocorrencia)) > 0)
+
+
+class OcorrenciaRespostaTest(TestCase):
+    def test_nao_salva_resolvida_sem_resposta(self):
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Ocorrencia.objects.create(
+                    morador_nome="Ana Julia",
+                    apartamento="200",
+                    tipo=Ocorrencia.Tipo.BARULHO,
+                    descricao="Barulhos durante a noite.",
+                    status=Ocorrencia.Status.RESOLVIDA,
+                    resposta="",
+                )
+
+    def test_salva_resolvida_com_resposta(self):
+        ocorrencia = Ocorrencia.objects.create(
+                    morador_nome="Ana Julia",
+                    apartamento="200",
+                    tipo=Ocorrencia.Tipo.BARULHO,
+                    descricao="Barulhos durante a noite.",
+                    status=Ocorrencia.Status.RESOLVIDA,
+                    resposta="Resolvida",
+                )
+        ocorrencia.refresh_from_db()
+        self.assertEqual(ocorrencia.resposta, "Resolvida")
