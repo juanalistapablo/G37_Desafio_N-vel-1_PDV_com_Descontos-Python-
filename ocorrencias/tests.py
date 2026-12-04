@@ -16,3 +16,12 @@ class OcorrenciaAdminTest(SimpleTestCase):
         )
         self.assertEqual(ocorrencia.status, Ocorrencia.Status.ABERTA)
         self.assertEqual(ocorrencia.apartamento, "204")
+
+    def test_str_ocorrencia_retorna_texto_legivel(self):
+        ocorrencia = Ocorrencia(
+            morador_nome="Carlos Lima",
+            apartamento="101",
+            tipo=Ocorrencia.Tipo.BARULHO,
+            descricao="Barulho na área comum.",
+        )
+        self.assertTrue(len(str(ocorrencia)) > 0)
