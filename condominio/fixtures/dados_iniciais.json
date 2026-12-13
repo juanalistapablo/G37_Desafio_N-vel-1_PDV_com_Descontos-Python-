@@ -1,0 +1,169 @@
+[
+  {
+    "model": "condominio.bloco",
+    "pk": 1,
+    "fields": {
+      "codigo": "BL-A",
+      "nome": "Bloco A - Ipe",
+      "total_andares": 8,
+      "possui_elevador": true,
+      "criado_em": "2026-12-01T09:00:00-03:00"
+    }
+  },
+  {
+    "model": "condominio.bloco",
+    "pk": 2,
+    "fields": {
+      "codigo": "BL-B",
+      "nome": "Bloco B - Buriti",
+      "total_andares": 6,
+      "possui_elevador": true,
+      "criado_em": "2026-12-01T09:05:00-03:00"
+    }
+  },
+  {
+    "model": "condominio.apartamento",
+    "pk": 1,
+    "fields": {
+      "bloco": 1,
+      "numero": "101A",
+      "andar": 1,
+      "area_m2": "68.50",
+      "taxa_condominio": "450.00",
+      "ocupado": true
+    }
+  },
+  {
+    "model": "condominio.apartamento",
+    "pk": 2,
+    "fields": {
+      "bloco": 1,
+      "numero": "202A",
+      "andar": 2,
+      "area_m2": "72.00",
+      "taxa_condominio": "480.00",
+      "ocupado": true
+    }
+  },
+  {
+    "model": "condominio.apartamento",
+    "pk": 3,
+    "fields": {
+      "bloco": 2,
+      "numero": "301B",
+      "andar": 3,
+      "area_m2": "85.00",
+      "taxa_condominio": "540.00",
+      "ocupado": true
+    }
+  },
+  {
+    "model": "condominio.morador",
+    "pk": 1,
+    "fields": {
+      "apartamento": 1,
+      "nome": "Ana Silva",
+      "cpf": "111.222.333-44",
+      "email": "ana.silva@condominio.com",
+      "telefone": "98991001001",
+      "data_entrada": "2024-05-10",
+      "proprietario": true
+    }
+  },
+  {
+    "model": "condominio.morador",
+    "pk": 2,
+    "fields": {
+      "apartamento": 2,
+      "nome": "Bruno Costa",
+      "cpf": "222.333.444-55",
+      "email": "bruno.costa@condominio.com",
+      "telefone": "98991001002",
+      "data_entrada": "2025-02-15",
+      "proprietario": false
+    }
+  },
+  {
+    "model": "condominio.morador",
+    "pk": 3,
+    "fields": {
+      "apartamento": 3,
+      "nome": "Carla Oliveira",
+      "cpf": "333.444.555-66",
+      "email": "carla.oliveira@condominio.com",
+      "telefone": "98991001003",
+      "data_entrada": "2023-11-20",
+      "proprietario": true
+    }
+  },
+  {
+    "model": "condominio.sindico",
+    "pk": 1,
+    "fields": {
+      "bloco": 1,
+      "nome": "Roberto Almeida",
+      "cpf": "444.555.666-77",
+      "email": "roberto.sindico@condominio.com",
+      "telefone": "98988002001",
+      "inicio_mandato": "2025-01-01",
+      "fim_mandato": "2027-01-01",
+      "ativo": true
+    }
+  },
+  {
+    "model": "condominio.sindico",
+    "pk": 2,
+    "fields": {
+      "bloco": 2,
+      "nome": "Fernanda Lima",
+      "cpf": "555.666.777-88",
+      "email": "fernanda.sindica@condominio.com",
+      "telefone": "98988002002",
+      "inicio_mandato": "2025-06-01",
+      "fim_mandato": null,
+      "ativo": true
+    }
+  },
+  {
+    "model": "ocorrencias.ocorrencia",
+    "pk": 1,
+    "fields": {
+      "morador": 1,
+      "apartamento": 1,
+      "sindico": 1,
+      "tipo": "manutencao",
+      "descricao": "A luz do corredor do primeiro andar esta apagada.",
+      "status": "aberta",
+      "data_abertura": "2026-12-08T19:30:00-03:00",
+      "resposta": ""
+    }
+  },
+  {
+    "model": "ocorrencias.ocorrencia",
+    "pk": 2,
+    "fields": {
+      "morador": 2,
+      "apartamento": 2,
+      "sindico": 1,
+      "tipo": "barulho",
+      "descricao": "Som alto apos as 22h no corredor do segundo andar.",
+      "status": "em_analise",
+      "data_abertura": "2026-12-09T23:15:00-03:00",
+      "resposta": ""
+    }
+  },
+  {
+    "model": "ocorrencias.ocorrencia",
+    "pk": 3,
+    "fields": {
+      "morador": 3,
+      "apartamento": 3,
+      "sindico": 2,
+      "tipo": "seguranca",
+      "descricao": "Portao lateral da garagem apresentou atraso no fechamento.",
+      "status": "resolvida",
+      "data_abertura": "2026-12-07T08:40:00-03:00",
+      "resposta": "Sensor de fechamento ajustado e testado pela equipe tecnica."
+    }
+  }
+]
