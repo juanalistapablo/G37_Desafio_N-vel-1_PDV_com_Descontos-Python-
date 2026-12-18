@@ -391,3 +391,16 @@ Resposta HTTP 200
 `DELETE /api/ocorrencias/1/`
 
 Resposta HTTP 204, sem corpo.
+
+## Evidências do Banco (DBeaver)
+![Tabelas no DBeaver](docs/dbeaver_tabelas.png)
+![Diagrama ER no DBeaver](docs/dbeaver_diagrama.png)
+- Diagrama em PDF: [docs/dbeaver_diagrama.pdf](docs/dbeaver_diagrama.pdf)
+
+## Regras de exclusão (`on_delete`)
+| Entidade | Relacionamento | `on_delete` | Motivo |
+| :--- | :--- | :--- | :--- |
+| Apartamento | `bloco` (FK) | `PROTECT` | Impede apagar um bloco com apartamentos vinculados. |
+| Morador | `apartamento` (FK) | `PROTECT` | Impede apagar um apartamento com moradores cadastrados. |
+| Sindico | `bloco` (FK opcional) | `SET_NULL` | Preserva o cadastro do síndico se o bloco for removido. |
+| Ocorrencia | `morador`, `apartamento`, `sindico` | `PROTECT` / `PROTECT` / `SET_NULL` | Mantém o histórico do chamado e não perde a ocorrência se o síndico sair. |
